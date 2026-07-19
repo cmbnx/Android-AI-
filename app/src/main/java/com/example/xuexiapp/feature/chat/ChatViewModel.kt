@@ -85,7 +85,7 @@ class ChatViewModel @Inject constructor(
         _messages.value = _messages.value + ChatMessage(placeholderId, "思考中...", false)
 
         viewModelScope.launch {
-            val result = glmAiService.chat(text, contextStr)
+            val result = glmAiService.chat(text, contextStr, _knowledgeItems.value)
             val reply = result.getOrElse { e -> "抱歉，${e.message}" }
             val current = _messages.value.toMutableList()
             val idx = current.indexOfFirst { it.id == placeholderId }
@@ -121,7 +121,7 @@ class ChatViewModel @Inject constructor(
         val ctx = if (s.isComplete) { "${s.subject.displayName} ${s.grade}年级 ${s.textbookVersion?.displayName}" } else { "" }
 
         viewModelScope.launch {
-            val result = glmAiService.chatWithImage(prompt, imageBase64, ctx)
+            val result = glmAiService.chatWithImage(prompt, imageBase64, ctx, _knowledgeItems.value)
             val reply = result.getOrElse { e -> "抱歉，${e.message}" }
             val cur = _messages.value.toMutableList()
             val idx = cur.indexOfFirst { it.id == pid }

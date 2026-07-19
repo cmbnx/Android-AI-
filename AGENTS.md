@@ -122,7 +122,7 @@ com.example.xuexiapp/
 | 语音 | Android SpeechRecognizer (RecognizerIntent) | 系统内置 |
 | 拍照 | ActivityResultContracts.TakePicturePreview | Compose API |
 | 最低 SDK | Android 8.0 (API 26) | — |
-| 目标 SDK | Android 14 (API 34) | compileSdk: 36 |
+| 目标 SDK | Android 14 (API 36) | compileSdk: 36 |
 
 ---
 

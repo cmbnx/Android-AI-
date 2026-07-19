@@ -83,7 +83,7 @@ fun MainScreen(viewModel: ChatViewModel = hiltViewModel()) {
         topBar = {
             Column {
                 TopAppBar(
-                    title = { Text("🎒 罗贝贝学习助手", fontWeight = FontWeight.Bold, fontSize = 20.sp) },
+                    title = { Text("🎒 学习助手", fontWeight = FontWeight.Bold, fontSize = 20.sp) },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Primary, titleContentColor = TextOnPrimary)
                 )
                 SubjectSelectionBar(
